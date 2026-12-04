@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAW PHschool — by PoliPolina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ── Root ───────────────────────────────────────────────────── */
+        :root {
+            --red:        #df2531;
+            --red-deep:   #3A1218;
+            --red-mid:    rgba(223,37,49,0.15);
+            --red-border: rgba(223,37,49,0.28);
+            --black:      #000000;
+            --black-soft: #0D0D0D;
+            --black-mid:  #161616;
+            --white:      #ffffff;
+            --dim:        rgba(255,255,255,0.65);
+            --muted:      rgba(255,255,255,0.35);
+
+            --gap:     clamp(1.25rem, 5vw, 2.5rem);
+            --section: clamp(4rem, 10vw, 7rem);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Inter', system-ui, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: var(--red); }
+        ::selection { background: var(--red); color: #fff; }
+
+        /* display type */
+        .display {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            line-height: 0.88;
+            letter-spacing: -0.02em;
+        }
+
+        /* ── NAV ─────────────────────────────────────────────────────── */
+        .nav {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 50;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--gap);
+            background: rgba(0,0,0,0.80);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--red-border);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+        .nav-brand img {
+            height: 28px;
+            width: auto;
+        }
+        .nav-brand em {
+            font-style: normal;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 300;
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .nav-links { display: none; gap: 2rem; list-style: none; }
+        @media (min-width: 900px) { .nav-links { display: flex; } }
+        .nav-links a {
+            font-size: 0.68rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--dim);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--red); }
+        .nav-cta {
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+            background: var(--red);
+            padding: 0.55rem 1.2rem;
+            transition: background 0.2s;
+        }
+        .nav-cta:hover { background: #b81d23; }
+
+        /* ── HERO ────────────────────────────────────────────────────── */
+        .hero {
+            min-height: 100svh;
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            padding: 60px var(--gap) 2rem;
+            background: var(--black);
+            position: relative;
+            overflow: hidden;
+        }
+        /* red radial glow */
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -15%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 55%;
+            background: radial-gradient(ellipse, rgba(223,37,49,0.16) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-top: 1.5rem;
+        }
+        .byline {
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .byline strong { color: var(--red); font-weight: 600; }
+
+        .hero-core {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 0;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--red-border);
+            color: var(--red);
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            padding: 0.35rem 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero-raw-img {
+            width: clamp(280px, 72vw, 820px);
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 0 60px rgba(223,37,49,0.25));
+        }
+        .hero-phschool {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 300;
+            font-size: clamp(0.75rem, 2.5vw, 1.75rem);
+            letter-spacing: 0.65em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-top: 0.4rem;
+            margin-bottom: 1.75rem;
+        }
+        .hero-stars {
+            color: var(--red);
+            font-size: 1rem;
+            letter-spacing: 0.7rem;
+            margin-bottom: 0.9rem;
+        }
+        .hero-tagline {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 600;
+            font-size: clamp(0.7rem, 1.3vw, 0.95rem);
+            letter-spacing: 0.38em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+        .hero-desc {
+            max-width: 50ch;
+            font-size: 0.95rem;
+            color: var(--dim);
+            line-height: 1.85;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ── BUTTONS ─────────────────────────────────────────────────── */
+        .btn {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 0.95rem 2.25rem;
+            transition: background 0.2s, color 0.2s, transform 0.15s;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-red { background: var(--red); color: #fff; }
+        .btn-red:hover { background: #b81d23; }
+        .btn-outline { background: transparent; border: 1px solid var(--red); color: var(--red); }
+        .btn-outline:hover { background: var(--red-mid); }
+        .btn-block { display: block; text-align: center; width: 100%; }
+
+        .hero-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .scroll-hint { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+        /* ── SECTION BASE ────────────────────────────────────────────── */
+        .section {
+            padding: var(--section) var(--gap);
+            border-top: 1px solid var(--red-border);
+        }
+        .section-soft { background: var(--black-soft); }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* section heading block */
+        .sh { margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+        .sh-title { font-size: clamp(2.75rem, 8vw, 7rem); color: var(--white); }
+        .sh-title .r { color: var(--red); }
+        .sh-line { width: 48px; height: 2px; background: var(--red); margin-top: 1.25rem; }
+
+        /* ── ABOUT ───────────────────────────────────────────────────── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        @media (min-width: 768px) {
+            .about-grid { grid-template-columns: 5fr 7fr; gap: 5rem; }
+        }
+        .about-photo {
+            aspect-ratio: 3/4;
+            background: var(--black-mid);
+            border: 1px solid var(--red-border);
+            position: relative;
+            overflow: hidden;
+        }
+        .photo-ph {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 7rem;
+            color: rgba(223,37,49,0.1);
+            user-select: none;
+        }
+        .photo-label {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .about-bio p {
+            font-size: 0.95rem;
+            color: var(--dim);
+            line-height: 1.9;
+            margin-bottom: 1.2rem;
+        }
+        .about-bio strong { color: var(--white); font-weight: 600; }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--red-border);
+            border: 1px solid var(--red-border);
+            margin: 2rem 0;
+        }
+        .stat-cell { background: var(--black-soft); padding: 1.25rem; }
+        .stat-num {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 2.75rem;
+            color: var(--red);
+            line-height: 1;
+        }
+        .stat-label { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.25rem; }
+
+        .client-block { margin-top: 1.5rem; }
+        .client-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+        .client-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .tag {
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 0.2rem 0.6rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--dim);
+        }
+
+        /* ── COURSE ──────────────────────────────────────────────────── */
+        .course-cols {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        @media (min-width: 768px) {
+            .course-cols { grid-template-columns: 1fr 1fr; gap: 5rem; }
+        }
+        .course-text p { font-size: 0.95rem; color: var(--dim); line-height: 1.9; margin-bottom: 1rem; }
+        .course-text strong { color: var(--white); }
+
+        .steps { display: flex; flex-direction: column; gap: 1.5rem; }
+        .step { display: flex; gap: 1.25rem; align-items: flex-start; }
+        .step-n {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 2.5rem;
+            color: rgba(223,37,49,0.2);
+            line-height: 1;
+            min-width: 2rem;
+            text-align: right;
+        }
+        .step-body { padding-top: 0.1rem; }
+        .step-body strong { display: block; font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; }
+        .step-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+        /* ── BONUSES ─────────────────────────────────────────────────── */
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--red-border);
+            border: 1px solid var(--red-border);
+            margin-top: 3rem;
+        }
+        @media (min-width: 600px) { .bonus-grid { grid-template-columns: 1fr 1fr; } }
+
+        .bonus-card { background: var(--black); padding: 2rem; }
+        .bonus-n {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 3.5rem;
+            color: rgba(223,37,49,0.13);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+        .bonus-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--white);
+            margin-bottom: 0.6rem;
+        }
+        .bonus-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+        .grand-card {
+            margin-top: 1px;
+            background: var(--red-deep);
+            border: 1px solid var(--red);
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .grand-card::before {
+            content: 'GRAND';
+            position: absolute;
+            right: -2rem;
+            top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 8rem;
+            color: rgba(223,37,49,0.07);
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .grand-badge {
+            display: inline-block;
+            background: var(--red);
+            color: #fff;
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0.28rem 0.7rem;
+            margin-bottom: 1.25rem;
+        }
+        .grand-title { font-size: clamp(1.5rem, 4vw, 2.75rem); color: var(--white); margin-bottom: 1rem; }
+        .grand-desc { font-size: 0.95rem; color: var(--dim); line-height: 1.85; max-width: 60ch; }
+        .grand-note {
+            margin-top: 1.5rem;
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 0.28rem 0.75rem;
+            font-size: 0.6rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ── PRICING ─────────────────────────────────────────────────── */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--red-border);
+            border: 1px solid var(--red-border);
+            margin-top: 3rem;
+        }
+        @media (min-width: 768px) { .pricing-grid { grid-template-columns: repeat(3,1fr); } }
+
+        .pricing-card { background: var(--black-soft); padding: 2rem; position: relative; }
+        .pricing-card.featured { background: var(--red-deep); }
+        .tier-name {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 1.75rem;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 0.4rem;
+        }
+        .tier-price {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: 3rem;
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+        .price-ph { font-size: 1.5rem; opacity: 0.45; }
+        .tier-period { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.75rem; }
+
+        .tier-features { list-style: none; margin-bottom: 2rem; }
+        .tier-features li {
+            font-size: 0.85rem;
+            color: var(--dim);
+            padding: 0.5rem 0 0.5rem 1.25rem;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            position: relative;
+        }
+        .tier-features li::before { content: '→'; position: absolute; left: 0; color: var(--red); font-size: 0.75rem; }
+
+        .tier-badge {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: var(--red);
+            color: #fff;
+            font-size: 0.55rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.5rem;
+        }
+
+        /* ── ACCESS ──────────────────────────────────────────────────── */
+        .access-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        @media (min-width: 768px) { .access-grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+
+        .access-steps { display: flex; flex-direction: column; gap: 2rem; }
+        .access-step { display: flex; gap: 1.5rem; align-items: flex-start; }
+        .step-circle {
+            width: 2.5rem;
+            height: 2.5rem;
+            border: 1px solid var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--red);
+            flex-shrink: 0;
+        }
+        .access-step-body h4 { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--white); margin-bottom: 0.4rem; }
+        .access-step-body p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+        .contact-box { border: 1px solid var(--red-border); padding: 2rem; }
+        .contact-box h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        .contact-box p { font-size: 0.875rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
+        .tg-link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--red); text-decoration: none; font-size: 0.875rem; font-weight: 600; }
+        .tg-link:hover { text-decoration: underline; }
+
+        /* ── FOOTER ──────────────────────────────────────────────────── */
+        .footer {
+            padding: 1.5rem var(--gap);
+            border-top: 1px solid var(--red-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .footer-brand img {
+            height: 36px;
+            width: auto;
+        }
+        .footer-copy { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────────────── -->
+<nav class="nav">
+    <a href="#hero" class="nav-brand">
+        <img src="logo.png" alt="RAW">
+        <em>PHSCHOOL</em>
+    </a>
+    <ul class="nav-links">
+        <li><a href="#about">Поліна</a></li>
+        <li><a href="#course">Курс</a></li>
+        <li><a href="#bonuses">Бонуси</a></li>
+        <li><a href="#pricing">Тарифи</a></li>
+    </ul>
+    <a href="#pricing" class="nav-cta">Обрати план</a>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────── -->
+<section class="hero" id="hero">
+    <div class="hero-top">
+        <span class="byline">by <strong>PoliPolina</strong></span>
+        <span class="byline">Prod. by <strong>STD</strong></span>
+    </div>
+
+    <div class="hero-core">
+        <div class="hero-pill">★ Перший потік · 2026 ★</div>
+        <img src="logo.png" alt="RAW" class="hero-raw-img">
+        <div class="hero-phschool">P &thinsp;H &thinsp;S &thinsp;C &thinsp;H &thinsp;O &thinsp;O &thinsp;L</div>
+        <div class="hero-stars">★ &ensp; ★ &ensp; ★</div>
+        <div class="hero-tagline">Make Art — Make Money</div>
+        <p class="hero-desc">
+            Нова ера фотоосвіти в Україні — 10 років професійного досвіду, зібраних в одному продукті. Тільки найважливіші знання, реальна практика та інструменти, які працюють на знімальному майданчику.
+        </p>
+        <a href="#pricing" class="btn btn-red">[ Обрати тарифний план ]</a>
+    </div>
+
+    <div class="hero-bottom">
+        <span class="byline">© Polina Hryhorchuk 2026</span>
+        <span class="scroll-hint">Scroll ↓</span>
+    </div>
+</section>
+
+<!-- ── ABOUT ─────────────────────────────────────────────────────────── -->
+<section class="section" id="about">
+    <div class="container">
+        <div class="about-grid">
+
+            <div class="about-photo">
+                <div class="photo-ph">PP</div>
+                <div class="photo-label">© Polina Hryhorchuk — Fashion &amp; Celebrity Photographer</div>
+            </div>
+
+            <div>
+                <div class="sh">
+                    <h2 class="display sh-title">WHO IS<br><span class="r">POLI</span>POLINA?</h2>
+                    <div class="sh-line"></div>
+                </div>
+                <div class="about-bio">
+                    <p>Поліна Григорчук — fashion та celebrity-фотографка з понад <strong>10-річним досвідом</strong> у fashion-індустрії.</p>
+                    <p>За цей час її об'єктивом були українські зірки, провідні інфлюенсери та найбільші бренди країни. Її професійна експертиза охоплює не лише фотографію, а й продюсування, артдирекшн та управління масштабними знімальними командами.</p>
+                    <p>Її роботи публікувалися у <strong>Vogue</strong> та <strong>ELLE</strong>, знімки ставали частиною зовнішніх розміщень для артисток <strong>DOROFEEVA</strong> та <strong>Анни Трінчер</strong>.</p>
+                </div>
+                <div class="stat-grid">
+                    <div class="stat-cell">
+                        <div class="stat-num">10+</div>
+                        <div class="stat-label">Років досвіду</div>
+                    </div>
+                    <div class="stat-cell">
+                        <div class="stat-num">Vogue</div>
+                        <div class="stat-label">&amp; ELLE</div>
+                    </div>
+                </div>
+                <div class="client-block">
+                    <div class="client-label">Серед клієнтів</div>
+                    <div class="client-tags">
+                        <span class="tag">Олександр Усик</span>
+                        <span class="tag">Тіна Кароль</span>
+                        <span class="tag">PUMA</span>
+                        <span class="tag">CHER'17</span>
+                        <span class="tag">ONE BY ONE</span>
+                        <span class="tag">DOROFEEVA</span>
+                        <span class="tag">Анна Трінчер</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── COURSE ────────────────────────────────────────────────────────── -->
+<section class="section section-soft" id="course">
+    <div class="container">
+        <div class="sh">
+            <h2 class="display sh-title">RAW<br><span class="r">PH</span>SCHOOL<br>— ЦЕ</h2>
+            <div class="sh-line"></div>
+        </div>
+        <div class="course-cols">
+            <div class="course-text">
+                <p>По численним проханням Поліна запускає свою online-школу RAW Phschool!</p>
+                <p>Перший потік — для новачків і фотографів-початківців, які прагнуть розвиватися професійно. Ми зібрали десятирічний досвід ПоліПоліни в одному продукті, залишивши лише найважливіші знання, які професіонали використовують щодня.</p>
+                <p>Окрім основ фотографії та обробки, ПоліПоліна відкриє <strong>бізнесову сторону професії</strong>: навчить аналізувати ринок, обирати нішу, працювати з клієнтами та командою й монетизувати власну творчість.</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-n">01</span>
+                    <div class="step-body">
+                        <strong>Основи фотографії та обробки</strong>
+                        <p>Технічна база та художній погляд від практикуючого профі.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-n">02</span>
+                    <div class="step-body">
+                        <strong>Аналіз ринку та вибір ніші</strong>
+                        <p>Як знайти своє місце у fashion-індустрії та побудувати впізнаваний стиль.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-n">03</span>
+                    <div class="step-body">
+                        <strong>Робота з клієнтами та командою</strong>
+                        <p>Продюсування, комунікація та управління знімальними проектами.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-n">04</span>
+                    <div class="step-body">
+                        <strong>Монетизація творчості</strong>
+                        <p>Як перетворити пристрасть на прибутковий бізнес.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── BONUSES ───────────────────────────────────────────────────────── -->
+<section class="section" id="bonuses">
+    <div class="container">
+        <div class="sh">
+            <h2 class="display sh-title">ЩО ТИ<br><span class="r">ОТРИ</span>МАЄШ</h2>
+            <div class="sh-line"></div>
+        </div>
+
+        <div class="bonus-grid">
+            <div class="bonus-card">
+                <div class="bonus-n">01</div>
+                <div class="bonus-title">Авторські пресети ПоліПоліни</div>
+                <div class="bonus-desc">Поліна поділиться авторськими пресетами, які Ви зможете використовувати у власних роботах.</div>
+            </div>
+            <div class="bonus-card">
+                <div class="bonus-n">02</div>
+                <div class="bonus-title">Добірки референсів</div>
+                <div class="bonus-desc">Готові добірки ідей для зйомок, світлових рішень і позування моделей — не просто натхнення, а практичний інструмент.</div>
+            </div>
+            <div class="bonus-card">
+                <div class="bonus-n">03</div>
+                <div class="bonus-title">Світлові схеми</div>
+                <div class="bonus-desc">Практичний гайд зі світловими схемами на прикладі робіт Поліни для швидкого відтворення на знімальному майданчику.</div>
+            </div>
+            <div class="bonus-card">
+                <div class="bonus-n">04</div>
+                <div class="bonus-title">Закритий Telegram-канал</div>
+                <div class="bonus-desc">Доступ до закритої спільноти учасників, де відбуватиметься вся комунікація та зворотній зв'язок.</div>
+            </div>
+        </div>
+
+        <div class="grand-card">
+            <div class="grand-badge">★ Exclusive — Тільки PLATINUM</div>
+            <h3 class="display grand-title">Grand Prize —<br>Зйомка з секретною зіркою</h3>
+            <p class="grand-desc">Учасники тарифу PLATINUM отримають можливість відвідати закритий майстер-клас із Поліною та її командою, особисто попрацювати із секретною зіркою, створити кадри для власного портфоліо та отримати практичний досвід роботи з професійною командою.</p>
+            <div class="grand-note">Доступно в тарифі PLATINUM</div>
+        </div>
+    </div>
+</section>
+
+<!-- ── PRICING ───────────────────────────────────────────────────────── -->
+<section class="section section-soft" id="pricing">
+    <div class="container">
+        <div class="sh">
+            <h2 class="display sh-title">ОБЕРИ<br><span class="r">СВІЙ</span><br>РІВЕНЬ</h2>
+            <div class="sh-line"></div>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="tier-name">Basic</div>
+                <div class="tier-price"><span class="price-ph">— ₴</span></div>
+                <div class="tier-period">одноразово</div>
+                <ul class="tier-features">
+                    <li>Доступ до всіх лекцій</li>
+                    <li>Авторські пресети</li>
+                    <li>Добірки референсів</li>
+                    <li>Закритий Telegram-канал</li>
+                </ul>
+                <a href="#" class="btn btn-outline btn-block">Обрати Basic</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="tier-badge">Popular</div>
+                <div class="tier-name">Standard</div>
+                <div class="tier-price"><span class="price-ph">— ₴</span></div>
+                <div class="tier-period">одноразово</div>
+                <ul class="tier-features">
+                    <li>Всі матеріали Basic</li>
+                    <li>Світлові схеми</li>
+                    <li>Зворотній зв'язок</li>
+                    <li>Пріоритетна підтримка</li>
+                    <li>Закритий Telegram-канал</li>
+                </ul>
+                <a href="#" class="btn btn-red btn-block">Обрати Standard</a>
+            </div>
+
+            <div class="pricing-card">
+                <div class="tier-name">Platinum</div>
+                <div class="tier-price"><span class="price-ph">— ₴</span></div>
+                <div class="tier-period">одноразово</div>
+                <ul class="tier-features">
+                    <li>Всі матеріали Standard</li>
+                    <li>Grand Prize — зйомка з зіркою</li>
+                    <li>Закритий майстер-клас</li>
+                    <li>VIP Telegram-канал</li>
+                    <li>Особистий фідбек від Поліни</li>
+                </ul>
+                <a href="#" class="btn btn-outline btn-block">Обрати Platinum</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── ACCESS ────────────────────────────────────────────────────────── -->
+<section class="section" id="access">
+    <div class="container">
+        <div class="sh">
+            <h2 class="display sh-title">ЯК ЦЕ<br><span class="r">ПРА</span>ЦЮЄ</h2>
+            <div class="sh-line"></div>
+        </div>
+
+        <div class="access-grid">
+            <div class="access-steps">
+                <div class="access-step">
+                    <div class="step-circle">1</div>
+                    <div class="access-step-body">
+                        <h4>Обери тарифний план</h4>
+                        <p>Вибери тариф та перейди до оплати через WayForPay.</p>
+                    </div>
+                </div>
+                <div class="access-step">
+                    <div class="step-circle">2</div>
+                    <div class="access-step-body">
+                        <h4>Отримай доступ</h4>
+                        <p>Після оплати ти одразу отримаєш кнопку «Перейти до каналу курсу».</p>
+                    </div>
+                </div>
+                <div class="access-step">
+                    <div class="step-circle">3</div>
+                    <div class="access-step-body">
+                        <h4>Подай заявку в Telegram</h4>
+                        <p>Менеджер підтвердить заявку найближчим часом і ти отримаєш повний доступ до всіх матеріалів.</p>
+                    </div>
+                </div>
+                <div class="access-step">
+                    <div class="step-circle">4</div>
+                    <div class="access-step-body">
+                        <h4>Розпочни навчання</h4>
+                        <p>Усі матеріали та комунікація — у закритому Telegram-каналі за приватним запрошенням.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <h3>Не отримали посилання?</h3>
+                <p>Якщо ваш платіж тривалий час перебуває в обробці або з будь-яких інших причин ви не отримали доступ до матеріалів, зв'яжіться з нами в Telegram.</p>
+                <p>Ми допоможемо оперативно вирішити це питання.</p>
+                <a href="https://telegram.me/stdforcooperation" class="tg-link">→ @stdforcooperation</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ────────────────────────────────────────────────────────── -->
+<footer class="footer">
+    <div class="footer-brand"><img src="logo.png" alt="RAW"></div>
+    <div class="footer-copy">© Copyright Polina Hryhorchuk 2026</div>
+    <div class="footer-copy">By PoliPolina · Prod. by STD</div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+            e.preventDefault();
+            window.scrollTo({ top: target.getBoundingClientRect().top + scrollY - 68, behavior: 'smooth' });
+        }
+    });
+});
+</script>
+</body>
+</html>
