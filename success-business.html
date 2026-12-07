@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оплата прийнята — Business Class · RAW PHschool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;1,900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+        --red: #df2531;
+        --black: #000000;
+        --black-soft: #0D0D0D;
+        --white: #ffffff;
+        --dim: rgba(255,255,255,0.65);
+        --muted: rgba(255,255,255,0.35);
+    }
+    body {
+        background: var(--black-soft);
+        color: var(--white);
+        font-family: 'Inter', sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-align: center;
+    }
+    .logo { width: clamp(140px, 30vw, 220px); height: auto; margin-bottom: 2.5rem; filter: drop-shadow(0 0 30px rgba(223,37,49,0.3)); }
+    .tier-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.75rem;
+    }
+    h1 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        line-height: 0.95;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+    }
+    h1 span { color: var(--red); }
+    .desc {
+        font-size: 1rem;
+        color: var(--dim);
+        line-height: 1.6;
+        max-width: 480px;
+        margin: 0 auto 2.5rem;
+    }
+    .tg-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        background: var(--red);
+        color: #fff;
+        text-decoration: none;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-style: italic;
+        font-size: 1.1rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.9rem 2.25rem;
+        clip-path: polygon(0.6rem 0%, 100% 0%, calc(100% - 0.6rem) 100%, 0% 100%);
+        transition: opacity 0.2s;
+    }
+    .tg-btn:hover { opacity: 0.85; }
+    .tg-btn svg { flex-shrink: 0; }
+    .back {
+        margin-top: 2rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        text-transform: uppercase;
+    }
+    .back a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .back a:hover { color: var(--white); }
+</style>
+</head>
+<body>
+    <img src="logo.png" alt="RAW" class="logo">
+    <div class="tier-label">Business Class · 9 000 ₴</div>
+    <h1>Оплата<br><span>Прийнята!</span></h1>
+    <p class="desc">Вітаємо у Business Class! Отримуєш повний доступ до курсу, зворотній зв'язок від Поліни та online-лекції. Натисни нижче, щоб приєднатися до закритого каналу.</p>
+    <a href="https://t.me/+lXOnR2Z_lbM4MWEy" class="tg-btn" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.93 6.84l-1.68 7.92c-.12.56-.46.7-.93.44l-2.56-1.89-1.24 1.19c-.14.14-.25.25-.5.25l.18-2.6 4.72-4.26c.2-.18-.05-.28-.32-.1L7.6 14.08l-2.5-.78c-.54-.17-.55-.54.12-.8l9.74-3.75c.45-.17.84.1.97.09z" fill="white"/></svg>
+        Приєднатися до Telegram
+    </a>
+    <p class="back"><a href="index.html">← Повернутися на головну</a></p>
+</body>
+</html>

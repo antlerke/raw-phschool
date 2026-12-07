@@ -434,6 +434,81 @@
             color: var(--muted);
         }
 
+        /* ── BEFORE/AFTER SLIDER ────────────────────────────────────── */
+        .preset-showcase {
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--red-border);
+        }
+        .preset-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+        .preset-hint {
+            font-size: 0.75rem;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+            margin-bottom: 1.5rem;
+        }
+        .comparison-wrap { max-width: 760px; }
+        .comparison {
+            position: relative;
+            overflow: hidden;
+            cursor: ew-resize;
+            user-select: none;
+            touch-action: none;
+            aspect-ratio: 4/5;
+            background: var(--black-mid);
+        }
+        .comp-before, .comp-after {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .comp-after { clip-path: inset(0 50% 0 0); }
+        .comp-divider {
+            position: absolute;
+            top: 0; bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: rgba(255,255,255,0.9);
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+        .comp-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.65);
+            border: 2px solid rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .comp-handle svg { display: block; }
+        .comp-tag {
+            position: absolute;
+            top: 1rem;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0.25rem 0.65rem;
+            pointer-events: none;
+        }
+        .comp-tag-before { left: 1rem; background: rgba(0,0,0,0.6); color: var(--dim); }
+        .comp-tag-after  { right: 1rem; background: var(--red); color: #fff; }
+
         /* ── PRICING ─────────────────────────────────────────────────── */
         .pricing-grid {
             display: grid;
@@ -465,6 +540,8 @@
             margin-bottom: 0.25rem;
         }
         .price-ph { font-size: 1.5rem; opacity: 0.45; }
+        .tier-usd { font-family: inherit; font-size: 1rem; font-weight: 400; color: var(--muted); }
+        .tier-badge-gold { background: rgba(200,160,40,0.15) !important; color: #d4a820 !important; border-color: rgba(200,160,40,0.3) !important; }
         .tier-period { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.75rem; }
 
         .tier-features { list-style: none; margin-bottom: 2rem; }
@@ -694,8 +771,8 @@
         <div class="bonus-grid">
             <div class="bonus-card">
                 <div class="bonus-n">01</div>
-                <div class="bonus-title">Авторські пресети ПоліПоліни</div>
-                <div class="bonus-desc">Поліна поділиться авторськими пресетами, які Ви зможете використовувати у власних роботах.</div>
+                <div class="bonus-title">Авторські пресети — кольори</div>
+                <div class="bonus-desc">Поліна поділиться авторськими пресетами кольорів, які Ви зможете використовувати у власних роботах.</div>
             </div>
             <div class="bonus-card">
                 <div class="bonus-n">02</div>
@@ -714,11 +791,33 @@
             </div>
         </div>
 
+        <!-- BEFORE/AFTER SLIDER -->
+        <div class="preset-showcase">
+            <div class="preset-label">Бонус 01 — Авторські пресети</div>
+            <p class="preset-hint">Рухай повзунок → побач різницю</p>
+            <div class="comparison-wrap">
+                <div class="comparison" id="comparison">
+                    <img src="photos_for_site/before.jpg" alt="Before" class="comp-before">
+                    <img src="photos_for_site/after.jpg"  alt="After"  class="comp-after">
+                    <div class="comp-divider" id="comp-divider">
+                        <div class="comp-handle">
+                            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="18" cy="18" r="17" fill="rgba(0,0,0,0.65)" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/>
+                                <path d="M11 18L7 14v8l4-4z M25 18l4-4v8l-4-4z" fill="white"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="comp-tag comp-tag-before">BEFORE</span>
+                    <span class="comp-tag comp-tag-after">AFTER</span>
+                </div>
+            </div>
+        </div>
+
         <div class="grand-card">
-            <div class="grand-badge">★ Exclusive — Тільки PLATINUM</div>
+            <div class="grand-badge">★ Exclusive — Тільки FIRST CLASS</div>
             <h3 class="display grand-title">Grand Prize —<br>Зйомка з секретною зіркою</h3>
-            <p class="grand-desc">Учасники тарифу PLATINUM отримають можливість відвідати закритий майстер-клас із Поліною та її командою, особисто попрацювати із секретною зіркою, створити кадри для власного портфоліо та отримати практичний досвід роботи з професійною командою.</p>
-            <div class="grand-note">Доступно в тарифі PLATINUM</div>
+            <p class="grand-desc">Учасники тарифу FIRST CLASS отримають можливість відвідати закритий майстер-клас із Поліною та її командою, особисто попрацювати із секретною зіркою, створити кадри для власного портфоліо та отримати практичний досвід роботи з професійною командою.</p>
+            <div class="grand-note">Доступно в тарифі FIRST CLASS · Лише 15 місць</div>
         </div>
     </div>
 </section>
@@ -733,45 +832,47 @@
 
         <div class="pricing-grid">
             <div class="pricing-card">
-                <div class="tier-name">Basic</div>
-                <div class="tier-price"><span class="price-ph">— ₴</span></div>
+                <div class="tier-name">Comfort Class</div>
+                <div class="tier-price">4&nbsp;500&thinsp;₴ <span class="tier-usd">/ $100</span></div>
                 <div class="tier-period">одноразово</div>
                 <ul class="tier-features">
-                    <li>Доступ до всіх лекцій</li>
-                    <li>Авторські пресети</li>
-                    <li>Добірки референсів</li>
                     <li>Закритий Telegram-канал</li>
+                    <li>Загальний чат з учасниками</li>
+                    <li>Всі відео-лекції курсу</li>
+                    <li>Фірмові пресети Поліни</li>
                 </ul>
-                <a href="#" class="btn btn-outline btn-block">Обрати Basic</a>
+                <a href="success-comfort.html" class="btn btn-outline btn-block">Обрати Comfort</a>
             </div>
 
             <div class="pricing-card featured">
-                <div class="tier-badge">Popular</div>
-                <div class="tier-name">Standard</div>
-                <div class="tier-price"><span class="price-ph">— ₴</span></div>
+                <div class="tier-badge">Найпопулярніший</div>
+                <div class="tier-name">Business Class</div>
+                <div class="tier-price">9&nbsp;000&thinsp;₴ <span class="tier-usd">/ $200</span></div>
                 <div class="tier-period">одноразово</div>
                 <ul class="tier-features">
-                    <li>Всі матеріали Basic</li>
-                    <li>Світлові схеми</li>
-                    <li>Зворотній зв'язок</li>
-                    <li>Пріоритетна підтримка</li>
                     <li>Закритий Telegram-канал</li>
+                    <li>Загальний чат з учасниками</li>
+                    <li>Зворотній зв'язок від Поліни</li>
+                    <li>Всі відео-лекції курсу</li>
+                    <li>Online-лекції з Поліною</li>
+                    <li>Всі додаткові матеріали</li>
+                    <li>Фірмові пресети Поліни</li>
                 </ul>
-                <a href="#" class="btn btn-red btn-block">Обрати Standard</a>
+                <a href="success-business.html" class="btn btn-red btn-block">Обрати Business</a>
             </div>
 
             <div class="pricing-card">
-                <div class="tier-name">Platinum</div>
-                <div class="tier-price"><span class="price-ph">— ₴</span></div>
+                <div class="tier-badge tier-badge-gold">★ 15 місць</div>
+                <div class="tier-name">First Class</div>
+                <div class="tier-price">29&nbsp;300&thinsp;₴ <span class="tier-usd">/ $650</span></div>
                 <div class="tier-period">одноразово</div>
                 <ul class="tier-features">
-                    <li>Всі матеріали Standard</li>
-                    <li>Grand Prize — зйомка з зіркою</li>
-                    <li>Закритий майстер-клас</li>
-                    <li>VIP Telegram-канал</li>
+                    <li>Всі бонуси Business Class</li>
+                    <li>Grand Prize — зйомка з секретною зіркою</li>
+                    <li>Закритий офлайн майстер-клас</li>
                     <li>Особистий фідбек від Поліни</li>
                 </ul>
-                <a href="#" class="btn btn-outline btn-block">Обрати Platinum</a>
+                <a href="success-first.html" class="btn btn-outline btn-block">Обрати First Class</a>
             </div>
         </div>
     </div>
@@ -844,6 +945,30 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
         }
     });
 });
+
+// Before/After comparison slider
+(function(){
+    const comp = document.getElementById('comparison');
+    if (!comp) return;
+    const after = comp.querySelector('.comp-after');
+    const divider = document.getElementById('comp-divider');
+    let dragging = false;
+
+    function setPos(clientX) {
+        const rect = comp.getBoundingClientRect();
+        const pct = Math.max(1, Math.min(99, (clientX - rect.left) / rect.width * 100));
+        after.style.clipPath = 'inset(0 ' + (100 - pct).toFixed(2) + '% 0 0)';
+        divider.style.left = pct.toFixed(2) + '%';
+    }
+
+    comp.addEventListener('mousedown',  e => { dragging = true; setPos(e.clientX); });
+    window.addEventListener('mousemove', e => { if (dragging) setPos(e.clientX); });
+    window.addEventListener('mouseup',   () => { dragging = false; });
+
+    comp.addEventListener('touchstart',  e => { dragging = true; setPos(e.touches[0].clientX); }, { passive: true });
+    comp.addEventListener('touchmove',   e => { if (dragging) { e.preventDefault(); setPos(e.touches[0].clientX); } }, { passive: false });
+    comp.addEventListener('touchend',    () => { dragging = false; });
+})();
 </script>
 </body>
 </html>
