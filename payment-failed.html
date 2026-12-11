@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Помилка оплати — RAW PHschool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;1,900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+        --red: #df2531;
+        --black: #000000;
+        --black-soft: #0D0D0D;
+        --white: #ffffff;
+        --dim: rgba(255,255,255,0.65);
+        --muted: rgba(255,255,255,0.35);
+    }
+    body {
+        background: var(--black-soft);
+        color: var(--white);
+        font-family: 'Inter', sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        text-align: center;
+    }
+    .icon { font-size: 3rem; margin-bottom: 1.5rem; opacity: 0.6; }
+    .heading {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        line-height: 1;
+        color: var(--red);
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+    }
+    .sub {
+        font-size: 1rem;
+        color: var(--dim);
+        max-width: 420px;
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+    }
+    .btn {
+        display: inline-block;
+        padding: 0.9rem 2.5rem;
+        border: 1px solid var(--red);
+        color: var(--white);
+        text-decoration: none;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: background 0.2s;
+    }
+    .btn:hover { background: var(--red); }
+    .footer-note { margin-top: 3rem; font-size: 0.75rem; color: var(--muted); }
+</style>
+</head>
+<body>
+    <div class="icon">✕</div>
+    <div class="heading">Оплата не пройшла</div>
+    <p class="sub">Щось пішло не так. Спробуй ще раз або звернись до нас — ми допоможемо оформити участь.</p>
+    <a href="index.html#pricing" class="btn">← Повернутись до курсу</a>
+    <p class="footer-note">RAW PHschool · By PoliPolina</p>
+</body>
+</html>
